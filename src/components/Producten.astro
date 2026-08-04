@@ -7,7 +7,7 @@ const producten = [
     tekst:
       "Premielek-detectie tijdens polisconversie. Scant elke polis die wordt overgezet op dekkingsgaten en levert per klant leads met geschatte jaarpremie, zonder het conversieproces te vertragen.",
     icon: "M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2zM9 21h6",
-    badge: { bg: "bg-periwinkle-mist", fg: "text-periwinkle-deep" },
+    badge: { bg: "bg-mint/10", fg: "text-mint" },
   },
   {
     naam: "Conversie & migratie",
@@ -15,7 +15,7 @@ const producten = [
     tekst:
       "De kernpraktijk waar alles op draait: portefeuilleconversies via SIVI AOS/AFD, Level/ANVA en Progress OpenEdge.",
     icon: "M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4",
-    badge: { bg: "bg-mint-veil", fg: "text-mint-deep" },
+    badge: { bg: "bg-cream/10", fg: "text-cream" },
   },
   {
     naam: "Commerciële due diligence",
@@ -23,15 +23,15 @@ const producten = [
     tekst:
       "Begeleiding van commerciële due diligence bij conversie en overnames. We beoordelen de portefeuille op waarde en risico, zodat je weet wat je koopt of overzet.",
     icon: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
-    badge: { bg: "bg-coral-blush", fg: "text-coral" },
+    badge: { bg: "bg-coral/10", fg: "text-coral" },
   },
 ];
 ---
 
-<section id="producten" class="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
+<section id="producten" class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
   <div class="reveal mx-auto max-w-2xl text-center">
-    <p class="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-periwinkle-deep">Producten &amp; diensten</p>
-    <h2 class="font-display mt-4 text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-indigo-ink">
+    <p class="kicker">Producten &amp; diensten</p>
+    <h2 class="font-display mt-5 text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-cream">
       Software die in productie meedraait, plus de begeleiding eromheen.
     </h2>
   </div>
@@ -41,10 +41,10 @@ const producten = [
       producten.map((p) => (
         <div
           class:list={[
-            "reveal tilt rounded-2xl border bg-paper p-8",
+            "reveal tilt rounded-2xl border bg-panel p-8",
             p.vlaggenschip
-              ? "border-lilac shadow-float md:col-span-2"
-              : "border-mist hover:border-lilac hover:shadow-float",
+              ? "border-mint/40 shadow-float md:col-span-2"
+              : "border-hairline hover:border-mint/40 hover:shadow-float",
           ]}
         >
           <div class="flex items-start justify-between gap-4">
@@ -64,13 +64,13 @@ const producten = [
               </svg>
             </span>
             {p.vlaggenschip && (
-              <span class="rounded-full bg-periwinkle-deep px-3.5 py-1.5 font-display text-[12px] font-medium uppercase tracking-[0.12em] text-white">
+              <span class="rounded-full bg-mint px-3.5 py-1.5 font-display text-[12px] font-medium uppercase tracking-[0.14em] text-mint-ink">
                 Vlaggenschip
               </span>
             )}
           </div>
-          <h3 class="font-display mt-5 text-2xl font-medium tracking-tight text-indigo-ink">{p.naam}</h3>
-          <p class:list={["mt-2.5 leading-relaxed text-storm", p.vlaggenschip && "max-w-2xl"]}>{p.tekst}</p>
+          <h3 class="font-display mt-5 text-2xl font-medium tracking-tight text-cream">{p.naam}</h3>
+          <p class:list={["mt-2.5 leading-relaxed text-cream-dim", p.vlaggenschip && "max-w-2xl"]}>{p.tekst}</p>
         </div>
       ))
     }

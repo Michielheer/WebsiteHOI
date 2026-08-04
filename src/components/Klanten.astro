@@ -7,14 +7,14 @@ const klanten = [
 ];
 ---
 
-<section id="klanten" class="mx-auto max-w-[1200px] px-6 pb-12 pt-2 md:pb-16">
-  <p class="reveal text-center font-display text-[13px] font-medium uppercase tracking-[0.16em] text-fog">
+<section id="klanten" class="mx-auto max-w-[1200px] px-6 pb-16 pt-10 md:pb-20">
+  <p class="reveal text-center font-display text-[12px] font-medium uppercase tracking-[0.22em] text-cream-faint">
     Vertrouwd door
   </p>
   <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
     {
       klanten.map((k) => (
-        <div class="flex h-20 min-w-[168px] items-center justify-center rounded-2xl border border-mist bg-paper px-8">
+        <div class="flex h-20 min-w-[168px] items-center justify-center rounded-2xl border border-hairline bg-white px-8">
           <img
             src={k.src}
             alt={`Logo ${k.naam}`}

@@ -1,19 +1,19 @@
 ---
 // Iconen: Lucide (ISC-licentie), inline SVG paths.
-// Badges: pastel wash (coral / mint / periwinkle / lavender) met icoon in donkere tint.
+// Badges: donkere wash (coral / mint / crème) met icoon in de accentkleur.
 // Elk lek-type is gelabeld als cross-sell, upsell of optimalisatie.
 const kindStyles: Record<string, string> = {
-  "Cross-sell": "bg-periwinkle-mist text-indigo-ink",
-  Upsell: "bg-mint-veil text-indigo-ink",
-  Optimalisatie: "bg-bone text-indigo-ink",
+  "Cross-sell": "border border-dashed border-hairline text-mint",
+  Upsell: "border border-dashed border-hairline text-cream",
+  Optimalisatie: "border border-dashed border-hairline text-cream-faint",
 };
 const badges = [
-  { bg: "bg-coral-blush", fg: "text-coral" },
-  { bg: "bg-mint-veil", fg: "text-mint-deep" },
-  { bg: "bg-periwinkle-mist", fg: "text-periwinkle-deep" },
-  { bg: "bg-lilac", fg: "text-periwinkle-deep" },
-  { bg: "bg-coral-blush", fg: "text-coral" },
-  { bg: "bg-mint-veil", fg: "text-mint-deep" },
+  { bg: "bg-coral/10", fg: "text-coral" },
+  { bg: "bg-mint/10", fg: "text-mint" },
+  { bg: "bg-cream/10", fg: "text-cream" },
+  { bg: "bg-mint/10", fg: "text-mint" },
+  { bg: "bg-coral/10", fg: "text-coral" },
+  { bg: "bg-cream/10", fg: "text-cream" },
 ];
 const types = [
   {
@@ -55,13 +55,13 @@ const types = [
 ];
 ---
 
-<section class="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
+<section class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
   <div class="reveal mx-auto max-w-2xl text-center">
-    <p class="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-periwinkle-deep">Wat we vinden</p>
-    <h2 class="font-display mt-4 text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-indigo-ink">
+    <p class="kicker">Wat we vinden</p>
+    <h2 class="font-display mt-5 text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-cream">
       Zes lek-types die in vrijwel elke portefeuille zitten.
     </h2>
-    <p class="mt-5 text-lg leading-relaxed text-storm">
+    <p class="mt-5 text-lg leading-relaxed text-cream-dim">
       Elk lek is een concrete cross- of upsell-kans in je bestaande portefeuille: een ontbrekend
       product erbij, of een te lage dekking ophogen.
     </p>
@@ -70,7 +70,7 @@ const types = [
   <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {
       types.map((type, i) => (
-        <div class="reveal tilt rounded-2xl border border-mist bg-paper p-8 hover:border-lilac hover:shadow-float">
+        <div class="reveal tilt rounded-2xl border border-hairline bg-panel p-8 hover:border-mint/40 hover:shadow-float">
           <div class="flex items-center justify-between gap-3">
             <span class:list={["flex h-10 w-10 items-center justify-center rounded-full", badges[i].bg]}>
               <svg
@@ -87,12 +87,12 @@ const types = [
                 <path d={type.icon} />
               </svg>
             </span>
-            <span class:list={["rounded-full px-3 py-1 font-display text-[11px] font-medium uppercase tracking-[0.1em]", kindStyles[type.kind]]}>
+            <span class:list={["rounded-full px-3 py-1 font-display text-[11px] font-medium uppercase tracking-[0.14em]", kindStyles[type.kind]]}>
               {type.kind}
             </span>
           </div>
-          <h3 class="font-display mt-5 text-xl font-medium tracking-tight text-indigo-ink">{type.titel}</h3>
-          <p class="mt-2.5 leading-relaxed text-storm">{type.tekst}</p>
+          <h3 class="font-display mt-5 text-xl font-medium tracking-tight text-cream">{type.titel}</h3>
+          <p class="mt-2.5 leading-relaxed text-cream-dim">{type.tekst}</p>
         </div>
       ))
     }
