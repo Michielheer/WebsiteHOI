@@ -1,4 +1,18 @@
 ---
+const punten = [
+  "Ontdek hoe wij uw portefeuille overzetten zonder dataverlies en zonder verrassingen",
+  "Zie Leaklight draaien op een echte portefeuille",
+  "Al uw vragen beantwoord door de mensen die het bouwen",
+];
+
+const mailto =
+  "mailto:michiel@houseofintelligence.tech" +
+  "?subject=" +
+  encodeURIComponent("Graag een kennismaking van 30 minuten") +
+  "&body=" +
+  encodeURIComponent(
+    "Hoi Michiel,\n\nIk plan graag een gesprek van 30 minuten over een portefeuilleoverdracht.\n\nBedrijf:\nAantal polissen (schatting):\nWanneer het speelt:\n\nMet vriendelijke groet,\n",
+  );
 ---
 
 <section id="contact" class="cta-wrap">
@@ -8,17 +22,35 @@
         <span class="dot" style="background:#b9a4ff"></span>
         Plan een gesprek
       </span>
-      <h2>Klaar om uw portefeuille <span class="accent">over te dragen?</span></h2>
+
+      <h2>Klaar om HOI <span class="accent">in actie te zien?</span></h2>
+
       <p>
-        Vertel ons over uw migratie. Binnen één werkdag ontvangt u een eerste inschatting van
-        scope, doorlooptijd en gap-risico.
+        Plan een gesprek van 30 minuten met ons team. Vrijblijvend, en zonder verplichtingen
+        achteraf.
       </p>
-      <a href="mailto:info@houseofintelligence.tech" class="btn btn-light">
+
+      <ul class="cta-list">
+        {
+          punten.map((punt) => (
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span>{punt}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={mailto} class="btn btn-light">
         Gesprek plannen
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 5l7 7-7 7" />
         </svg>
       </a>
+
+      <p class="cta-note">
+        Liever direct mailen? <a href="mailto:michiel@houseofintelligence.tech">michiel@houseofintelligence.tech</a>
+      </p>
     </div>
   </div>
 </section>

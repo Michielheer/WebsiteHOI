@@ -1416,7 +1416,60 @@ summary,
   color: rgba(255, 255, 255, 0.7);
   font-size: 17px;
   margin: 0 auto 40px;
-  max-width: 540px;
+  max-width: 560px;
+}
+.cta-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 20px;
+  margin: 0 auto 44px;
+  padding: 0;
+  list-style: none;
+  max-width: 900px;
+}
+.cta-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px 18px;
+  flex: 1 1 240px;
+  max-width: 300px;
+}
+.cta-list .tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #7df0bf;
+  color: #0a0a23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cta-note {
+  margin: 22px auto 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.cta-note a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+.cta-note a:hover {
+  color: #fff;
 }
 
 /* ========== FOOTER ========== */
