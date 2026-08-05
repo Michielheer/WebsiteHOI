@@ -1,6 +1,6 @@
 ---
 // HOI-logo als scherpe vector, exact naar het merkbestand:
-// mint afgerond vierkant met het donkere merk (balken · cirkel · blok).
+// mint badge met het donkere merk — balk · balk · cirkel · bol-met-blokje.
 interface Props {
   class?: string;
 }
@@ -15,10 +15,11 @@ const { class: className } = Astro.props;
   focusable="false"
 >
   <rect width="100" height="100" rx="23" fill="#69ebbb" />
-  <g fill="#292929" transform="translate(19 36.6) scale(0.4397)">
-    <rect x="0" y="0" width="19.2" height="55.5" rx="5.6" />
-    <rect x="26.4" y="0" width="19.2" height="55.5" rx="5.6" />
-    <circle cx="85.3" cy="27.7" r="22.2" />
-    <rect x="116" y="35.8" width="24.7" height="24.7" rx="5.4" />
+  <g fill="#292929" transform="translate(12 34) scale(0.225)">
+    <rect x="0" y="10" width="42" height="133" rx="9" />
+    <rect x="60" y="10" width="42" height="133" rx="9" />
+    <circle cx="187" cy="76" r="66" />
+    <circle cx="298" cy="40" r="40" />
+    <rect x="270" y="100" width="64" height="43" rx="9" />
   </g>
 </svg>
