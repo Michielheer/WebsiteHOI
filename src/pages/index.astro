@@ -12,6 +12,10 @@ import Producten from "../components/Producten.astro";
 import OverOns from "../components/OverOns.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
+
+// De pagina is volledig statisch; Webflow Cloud serveert 'm dan van de edge
+// in plaats van hem per request te renderen.
+export const prerender = true;
 ---
 
 <Base
