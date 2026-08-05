@@ -1,32 +1,46 @@
 ---
-import { asset } from "../lib/url";
-
-// Klanten / social proof. Echte logo's in nette witte tegels.
-const klanten = [
-  { naam: "NH1816 Verzekeringen", src: "/logos/nh1816.png", w: 1280, h: 582 },
-  { naam: "Mevas", src: "/logos/mevas.jpg", w: 460, h: 300 },
-  { naam: "Univé", src: "/logos/unive.webp", w: 400, h: 169 },
+// Klantenlijst samengevoegd: de namen uit de bestaande site plus de
+// klanten met een echt logobestand. Echte logo's als afbeelding,
+// de rest als getypte wordmark in dezelfde grijstint.
+const merken = [
+  { type: "img", naam: "NH1816 Verzekeringen", src: "/logos/nh1816.png", w: 1280, h: 582 },
+  { type: "wm", naam: "a.s.r.", klasse: "wm-asr" },
+  { type: "img", naam: "Univé", src: "/logos/unive.webp", w: 400, h: 169 },
+  { type: "wm", naam: "VKG", klasse: "wm-vkg" },
+  { type: "img", naam: "Mevas", src: "/logos/mevas.jpg", w: 460, h: 300 },
+  { type: "wm", naam: "ANAC", klasse: "wm-anac" },
+  { type: "wm", naam: "Poliservice", klasse: "wm-poli" },
 ];
 ---
 
-<section id="klanten" class="mx-auto max-w-[1200px] px-6 pb-16 pt-10 md:pb-20">
-  <p class="reveal text-center font-display text-[12px] font-medium uppercase tracking-[0.22em] text-cream-faint">
-    Vertrouwd door
-  </p>
-  <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-    {
-      klanten.map((k) => (
-        <div class="flex h-20 min-w-[168px] items-center justify-center rounded-2xl border border-hairline bg-white px-8">
-          <img
-            src={asset(k.src)}
-            alt={`Logo ${k.naam}`}
-            width={k.w}
-            height={k.h}
-            loading="lazy"
-            class="max-h-11 w-auto"
-          />
-        </div>
-      ))
-    }
+<section class="logos" id="klanten">
+  <div class="container">
+    <p class="reveal mb-10 text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-muted">
+      Zij vertrouwen op HOI
+    </p>
+  </div>
+  <div class="marquee reveal">
+    <div class="marquee-track">
+      {
+        [0, 1].map((kopie) => (
+          <div class="logo-item" aria-hidden={kopie === 1 ? "true" : undefined}>
+            {merken.map((merk) =>
+              merk.type === "img" ? (
+                <img
+                  src={merk.src}
+                  alt={kopie === 0 ? `Logo ${merk.naam}` : ""}
+                  width={merk.w}
+                  height={merk.h}
+                  loading="lazy"
+                />
+              ) : (
+                <span class:list={["wm", merk.klasse]}>{merk.naam}</span>
+              ),
+            )}
+            <span class="sep"></span>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>

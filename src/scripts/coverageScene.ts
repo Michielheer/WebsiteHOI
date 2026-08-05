@@ -16,10 +16,10 @@ import {
   WebGLRenderer,
 } from "three";
 
-const MINT = 0x69ebbb;
-const CORAL = 0xf25a5a;
-const SIGNAL = 0xf5efe2; // normprofiel-tick (crème)
-const BASECOL = 0x342d23; // basisplateau (warm donker)
+const MINT = 0x3fcf98;
+const CORAL = 0xff6e8a;
+const SIGNAL = 0x3a3aff; // normprofiel-tick (merkblauw)
+const BASECOL = 0xe2e2f0; // basisplateau (licht lila-grijs)
 
 const SPACING = 1.15;
 const MAXH = 3.2;
@@ -82,8 +82,8 @@ export function initCoverageScene(opts: CoverageOptions): CoverageApi {
   camera.position.set(5.2, 5.4, 7.6);
   camera.lookAt(0, 1.15, 0);
 
-  scene.add(new AmbientLight(0xfff4e0, 0.85));
-  const dir = new DirectionalLight(0xfff4e0, 0.6);
+  scene.add(new AmbientLight(0xffffff, 0.92));
+  const dir = new DirectionalLight(0xffffff, 0.6);
   dir.position.set(5, 11, 7);
   scene.add(dir);
 
@@ -143,7 +143,7 @@ export function initCoverageScene(opts: CoverageOptions): CoverageApi {
     normTick.position.x = x;
     group.add(normTick);
 
-    const labelMat = new MeshBasicMaterial({ transparent: true, color: 0x9a9080 });
+    const labelMat = new MeshBasicMaterial({ transparent: true, color: 0x5b5b7a });
     const label = new Mesh(labelGeo, labelMat);
     label.rotation.x = -Math.PI / 2;
     label.position.set(x, 0.02, 0.92);

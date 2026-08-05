@@ -18,10 +18,10 @@ import {
 
 const SPACING = 1.18;
 const SCAN_MS = 3000;
-const SIGNAL = 0xf5efe2; // scanbalk / signaal (crème)
-const CORAL = 0xf25a5a; // lek gevonden
-const MINT = 0x69ebbb; // gedekt / oké
-const BASE = 0x342d23; // ongescande cel (warm donker)
+const SIGNAL = 0x3a3aff; // scanbalk / signaal (merkblauw)
+const CORAL = 0xff6e8a; // dekkingsverschil gevlagd
+const MINT = 0x3fcf98; // gevalideerd / oké
+const BASE = 0xe2e2f0; // ongevalideerde cel (licht lila-grijs)
 
 export interface CellSpec {
   leak: boolean;
@@ -77,8 +77,8 @@ export function initScanScene(opts: ScanSceneOptions): ScanSceneApi {
   camera.position.set(6.9, 7.7, 9.6);
   camera.lookAt(0, -0.4, 0);
 
-  scene.add(new AmbientLight(0xfff4e0, 0.85));
-  const dir = new DirectionalLight(0xfff4e0, 0.55);
+  scene.add(new AmbientLight(0xffffff, 0.95));
+  const dir = new DirectionalLight(0xffffff, 0.55);
   dir.position.set(6, 12, 8);
   scene.add(dir);
   const scanLight = new PointLight(SIGNAL, 0, 14, 1.6);
@@ -96,7 +96,7 @@ export function initScanScene(opts: ScanSceneOptions): ScanSceneApi {
       new MeshBasicMaterial({
         map: new CanvasTexture(makeLabelCanvas(label) as HTMLCanvasElement),
         transparent: true,
-        color: 0x9a9080,
+        color: 0x5b5b7a,
       }),
     );
   }
@@ -135,8 +135,8 @@ export function initScanScene(opts: ScanSceneOptions): ScanSceneApi {
     cells.push({ tile, mat, labelMat, leak: spec.leak, x: tile.position.x, lift: 0, scanned: false });
   });
 
-  // Scanbalk: glowende crème wand die over de x-as veegt
-  const barMat = new MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.55 });
+  // Scanbalk: glowende merkblauwe wand die over de x-as veegt
+  const barMat = new MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.4 });
   const bar = new Mesh(new BoxGeometry(0.06, 1.7, rows * SPACING + 1.2), barMat);
   bar.position.y = 0.85;
   group.add(bar);
@@ -151,8 +151,8 @@ export function initScanScene(opts: ScanSceneOptions): ScanSceneApi {
     } else {
       cell.mat.color.setHex(MINT);
       cell.mat.emissive.setHex(MINT);
-      cell.mat.emissiveIntensity = 0.1;
-      cell.labelMat.color.setHex(0x0c231a);
+      cell.mat.emissiveIntensity = 0.06;
+      cell.labelMat.color.setHex(0x0d5b3c);
     }
   };
   const resetCell = (cell: Cell) => {
@@ -161,7 +161,7 @@ export function initScanScene(opts: ScanSceneOptions): ScanSceneApi {
     cell.mat.color.setHex(BASE);
     cell.mat.emissive.setHex(0x000000);
     cell.mat.emissiveIntensity = 0;
-    cell.labelMat.color.setHex(0x9a9080);
+    cell.labelMat.color.setHex(0x5b5b7a);
     cell.tile.position.y = 0;
     cell.tile.scale.y = 1;
   };

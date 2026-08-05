@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import { asset } from "../lib/url";
 
 interface Props {
   title: string;
@@ -17,16 +16,16 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e0c09" />
-    <link rel="icon" href={asset("/favicon.svg")} type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen">
+  <body>
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
@@ -37,32 +36,21 @@ const { title, description } = Astro.props;
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
+              entry.target.classList.add("in");
               observer.unobserve(entry.target);
             }
           }
         },
-        { threshold: 0.12 },
+        { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
       );
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-      // Subtiele 3D-tilt op kaarten: alleen met fijne pointer en zonder reduced motion
-      const fine = window.matchMedia("(pointer: fine)").matches;
-      const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (fine && !noMotion) {
-        document.querySelectorAll<HTMLElement>(".tilt").forEach((card) => {
-          card.addEventListener("pointermove", (e) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            card.style.setProperty("--tilt-x", `${(-y * 4).toFixed(2)}deg`);
-            card.style.setProperty("--tilt-y", `${(x * 5).toFixed(2)}deg`);
-          });
-          card.addEventListener("pointerleave", () => {
-            card.style.setProperty("--tilt-x", "0deg");
-            card.style.setProperty("--tilt-y", "0deg");
-          });
-        });
+      // Nav krijgt een haarlijn zodra je scrollt
+      const nav = document.querySelector(".nav");
+      if (nav) {
+        const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
       }
     </script>
   </body>

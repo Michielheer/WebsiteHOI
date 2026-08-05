@@ -2,83 +2,71 @@
 import Logo from "./Logo.astro";
 
 const links = [
-  { href: "#werkwijze", label: "Werkwijze" },
-  { href: "#analyse", label: "Analyse" },
-  { href: "#producten", label: "Producten" },
-  { href: "#cases", label: "Cases" },
-  { href: "#over-ons", label: "Over ons" },
+  { href: "#conversies", label: "AI-conversies" },
+  { href: "#embedded", label: "Embedded" },
+  { href: "#proces", label: "Proces" },
+  { href: "#leaklight", label: "Leaklight" },
+  { href: "#klanten", label: "Klanten" },
   { href: "#contact", label: "Contact" },
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-dashed border-hairline bg-void/85 backdrop-blur-md">
-  <nav
-    class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6"
-    aria-label="Hoofdnavigatie"
-  >
-    <a href="#top" class="flex items-center gap-3" aria-label="House of Intelligence, terug naar boven">
-      <Logo class="h-8 w-8" />
-      <span class="hidden font-display text-[13px] font-medium uppercase tracking-[0.18em] text-cream sm:inline">
-        House of Intelligence
-      </span>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="House of Intelligence, terug naar boven">
+      <Logo class="h-9 w-9" />
+      <span>House of Intelligence</span>
     </a>
 
-    <div class="hidden items-center gap-7 lg:flex">
-      {
-        links.map((link) => (
-          <a
-            href={link.href}
-            class="font-display text-[12px] font-medium uppercase tracking-[0.16em] text-cream-dim transition-colors duration-200 hover:text-mint hover:underline hover:decoration-dashed hover:decoration-1 hover:underline-offset-[6px]"
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a href="#contact" class="btn-primary px-5 py-2.5 text-[13px] uppercase tracking-[0.1em]">Plan een scan</a>
+    <div class="nav-links">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </div>
 
-    <button
-      id="menu-toggle"
-      class="flex h-10 w-10 items-center justify-center rounded-full border border-hairline lg:hidden"
-      aria-label="Menu openen"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-cream" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5 text-cream" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-  </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="nav-cta">
+        Demonstratie
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
 
-  <div id="mobile-menu" class="hidden border-t border-dashed border-hairline bg-void px-6 pb-5 pt-3 lg:hidden">
-    {
-      links.map((link) => (
-        <a href={link.href} class="block rounded-xl px-2 py-3 font-display text-[13px] font-medium uppercase tracking-[0.16em] text-cream-dim transition-colors duration-200 hover:bg-panel hover:text-mint">
-          {link.label}
-        </a>
-      ))
-    }
-    <a href="#contact" class="btn-primary mt-3 block px-5 py-3 text-center text-[13px] uppercase tracking-[0.1em]">Plan een scan</a>
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Menu openen"
+        aria-expanded="false"
+        aria-controls="nav-panel"
+      >
+        <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
   </div>
-</header>
+
+  <div id="nav-panel" class="nav-panel">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href="#contact" class="btn btn-primary mt-4 w-full justify-center">Demonstratie aanvragen</a>
+  </div>
+</nav>
 
 <script>
-  const toggle = document.getElementById("menu-toggle")!;
-  const menu = document.getElementById("mobile-menu")!;
+  const toggle = document.getElementById("nav-toggle")!;
+  const panel = document.getElementById("nav-panel")!;
   const iconOpen = document.getElementById("icon-open")!;
   const iconClose = document.getElementById("icon-close")!;
 
   const setOpen = (open: boolean) => {
-    menu.classList.toggle("hidden", !open);
+    panel.classList.toggle("open", open);
     iconOpen.classList.toggle("hidden", open);
     iconClose.classList.toggle("hidden", !open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
   };
 
-  toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  toggle.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
 </script>

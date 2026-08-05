@@ -1,84 +1,141 @@
 ---
+// Hero: huisstijl-gradiënt met de 3D-validatiescan als centerpiece,
+// omringd door de zwevende glaskaarten en gestippelde verbindingslijnen.
 const stats = [
-  { id: "stat-polissen", target: 359, label: "polissen gescand", prefix: "", format: "int" },
-  { id: "stat-leads", target: 104, label: "leads gevonden", prefix: "", format: "int" },
-  { id: "stat-premie", target: 24600, label: "extra jaarpremie", prefix: "€", format: "money" },
+  { id: "stat-polissen", target: 12480, suffix: "", label: "polissen gevalideerd", format: "int" },
+  { id: "stat-match", target: 99.8, suffix: "%", label: "match-rate", format: "decimal" },
+  { id: "stat-vlaggen", target: 3, suffix: "", label: "vlaggen ter controle", format: "int" },
 ];
 ---
 
-<section id="top" class="mx-auto max-w-[1200px] px-6 pb-24 pt-16 md:pb-32 md:pt-28">
-  <div class="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+<section class="hero" id="top">
+  <div class="container hero-grid">
     <div>
-      <p class="kicker">
-        Premielek-detectie tijdens polisconversie
-      </p>
-      <h1 class="font-display mt-6 text-[clamp(2.5rem,5.4vw,4.5rem)] font-light leading-[1.03] tracking-[-0.04em] text-cream">
-        Elke polis die je overzet, scannen we op gemiste premie.
+      <span class="eyebrow reveal">
+        <span class="dot"></span>
+        AI-conversies · Insurtech · Breda
+      </span>
+      <h1 class="reveal reveal-d2">
+        Uw verzekerings&shy;portefeuille.<br />
+        <span class="accent">Veilig overgedragen.</span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream-dim">
-        Een conversie is nu data schuiven van A naar B. Leaklight draait mee tijdens die conversie
-        en levert per klant de dekkingsgaten die blijven liggen, zonder je proces te vertragen.
+      <p class="hero-sub reveal reveal-d3">
+        HOI is gespecialiseerd in AI-gedreven portefeuilleconversies. Wij begeleiden verzekeraars
+        en volmachtkantoren bij migraties en oversluitingen — carrier-onafhankelijk, zonder
+        dataverlies, zonder verrassingen.
       </p>
-      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-        <a href="#contact" class="btn-primary px-7 py-3.5 text-base">
-          Plan een scan op je portefeuille
-        </a>
-        <a href="#werkwijze" class="btn-ghost text-base">
-          Zo werkt het
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
+      <div class="hero-ctas reveal reveal-d4">
+        <a href="#contact" class="btn btn-primary">
+          Demonstratie aanvragen
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
           </svg>
         </a>
+        <a href="#proces" class="btn btn-ghost">Zo werkt het</a>
       </div>
-      <p class="mt-12 border-t border-dashed border-hairline pt-6 text-sm text-cream-faint">
-        Gebouwd voor: volmachtbedrijven · gevolmachtigd agenten · verzekeraars
+      <p class="hero-note reveal reveal-d4">
+        Voor volmachtbedrijven, gevolmachtigd agenten en verzekeraars.
       </p>
     </div>
 
-    <!-- Signature element: 3D live scan als zwevende kaart -->
-    <div class="rounded-2xl border border-hairline bg-panel p-5 shadow-hero sm:p-6">
-      <div class="flex items-center justify-between gap-3">
-        <p class="flex items-center gap-2 font-display text-[12px] font-medium uppercase tracking-[0.18em] text-cream-dim">
-          <span class="pulse-dot inline-block h-2 w-2 rounded-full bg-mint" aria-hidden="true"></span>
-          Leaklight · live scan
-        </p>
-        <button
-          id="rescan"
-          class="btn-ghost rounded-full px-3 py-1.5 text-[13px]"
-          aria-label="Scan opnieuw uitvoeren"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
-          opnieuw scannen
-        </button>
-      </div>
+    <div class="reveal reveal-d3">
+      <div class="hero-art">
+        <svg class="dotted-svg" viewBox="0 0 620 480" preserveAspectRatio="none" aria-hidden="true">
+          <path class="dotted-path" d="M90 90 Q 320 20 540 150" />
+          <path class="dotted-path" d="M540 150 Q 470 400 180 430" />
+          <path class="dotted-path" d="M180 430 Q 40 300 90 90" />
+          <circle cx="90" cy="90" r="4" fill="#3a3aff" opacity="0.7" />
+          <circle cx="540" cy="150" r="4" fill="#3a3aff" opacity="0.7" />
+          <circle cx="180" cy="430" r="4" fill="#3a3aff" opacity="0.7" />
+        </svg>
 
-      <div
-        id="scan-stage"
-        class="relative mt-4 h-72 overflow-hidden rounded-xl bg-stage sm:h-80"
-        role="img"
-        aria-label="3D-visualisatie van een portefeuillescan: een lichte scanbalk veegt over een veld van polissen; polissen met een dekkingsgat lichten coraalrood op en komen omhoog, gedekte polissen kleuren mint."
-      >
-        <canvas id="scan-canvas" class="h-full w-full"></canvas>
-      </div>
+        <!-- Centerpiece: de live 3D-validatiescan -->
+        <div class="float-card scan-card">
+          <div class="flex items-center justify-between gap-3">
+            <p class="eyebrow" style="letter-spacing:0.14em">
+              <span class="dot"></span>
+              HOI-engine · live validatie
+            </p>
+            <button id="rescan" class="card-pill" aria-label="Validatie opnieuw uitvoeren">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              opnieuw
+            </button>
+          </div>
 
-      <div class="mt-5 grid grid-cols-3 gap-4 border-t border-dashed border-hairline pt-5">
-        {
-          stats.map((s) => (
-            <div>
-              <p class="font-display text-2xl font-medium tracking-tight text-mint" id={s.id} data-target={s.target} data-prefix={s.prefix} data-format={s.format}>
-                {s.prefix}0
-              </p>
-              <p class="mt-1 text-[13px] leading-tight text-cream-faint">{s.label}</p>
-            </div>
-          ))
-        }
+          <div
+            id="scan-stage"
+            class="scan-stage mt-4"
+            role="img"
+            aria-label="3D-visualisatie van een portefeuillevalidatie: een blauwe scanbalk veegt over een veld van polissen; gevalideerde polissen kleuren groen, polissen met een dekkingsverschil lichten roze op en komen omhoog als vlag."
+          >
+            <canvas id="scan-canvas" class="h-full w-full"></canvas>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-4 border-t border-dashed pt-4" style="border-color:var(--line)">
+            {
+              stats.map((s) => (
+                <div>
+                  <p
+                    class="text-[22px] font-semibold tracking-tight text-ink"
+                    style="font-variant-numeric:tabular-nums"
+                    id={s.id}
+                    data-target={s.target}
+                    data-suffix={s.suffix}
+                    data-format={s.format}
+                  >
+                    0{s.suffix}
+                  </p>
+                  <p class="mt-0.5 text-[12px] leading-tight text-muted">{s.label}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Zwevende kaarten uit de huisstijl -->
+        <div class="float-card hero-float-1">
+          <div class="card-head">
+            <span class="card-pill">Portefeuille</span>
+          </div>
+          <div class="card-stat">€ 4,2M</div>
+          <p class="card-sub">premie in scope</p>
+          <div class="mini-bars">
+            <span style="height:30%"></span>
+            <span style="height:55%"></span>
+            <span style="height:42%"></span>
+            <span style="height:78%"></span>
+            <span style="height:64%"></span>
+            <span style="height:90%"></span>
+            <span style="height:72%"></span>
+          </div>
+        </div>
+
+        <div class="float-card card-dark hero-float-2">
+          <div class="card-head">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg" style="background:rgba(255,255,255,0.12)">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L4 14h7l-2 8 11-13h-7z" />
+              </svg>
+            </span>
+            <span class="text-[13px] font-semibold">Migratie loopt</span>
+          </div>
+          <div class="card-row">
+            <span class="row-label">Carrier A</span>
+            <span class="row-val">→ Carrier B</span>
+          </div>
+          <div class="card-row">
+            <span class="row-label">Voorwaarden</span>
+            <span class="row-val" style="color:#7df0bf">gemapt</span>
+          </div>
+          <div class="card-row">
+            <span class="row-label">Dekkingsgaten</span>
+            <span class="row-val" style="color:#ffd07a">3 vlaggen</span>
+          </div>
+        </div>
       </div>
-      <p class="mt-4 text-[13px] text-cream-faint">
-        Cijfers uit één echte, geanonimiseerde volmachtportefeuille (125 klanten).
-      </p>
     </div>
   </div>
 </section>
@@ -91,12 +148,12 @@ const stats = [
   const stage = document.getElementById("scan-stage")!;
   const canvas = document.getElementById("scan-canvas") as HTMLCanvasElement;
   const rescanBtn = document.getElementById("rescan")!;
-  const counters = ["stat-polissen", "stat-leads", "stat-premie"].map(
+  const counters = ["stat-polissen", "stat-match", "stat-vlaggen"].map(
     (id) => document.getElementById(id)!,
   );
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Vaste seed (mulberry32) zodat het patroon elke pageload gelijk is (~30% lek).
+  // Vaste seed (mulberry32) zodat het patroon elke pageload gelijk is.
   let seed = 20260721;
   const rand = () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -106,23 +163,22 @@ const stats = [
   };
 
   const formatValue = (el: HTMLElement, value: number) => {
-    const prefix = el.dataset.prefix ?? "";
+    const suffix = el.dataset.suffix ?? "";
     const formatted =
-      el.dataset.format === "money"
-        ? Math.round(value).toLocaleString("nl-NL")
-        : String(Math.round(value));
-    el.textContent = prefix + formatted;
+      el.dataset.format === "decimal"
+        ? value.toLocaleString("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+        : Math.round(value).toLocaleString("nl-NL");
+    el.textContent = formatted + suffix;
   };
   const setCounters = (t: number) =>
     counters.forEach((el) => formatValue(el, t * Number(el.dataset.target)));
 
-  // Celdata: vast patroon (~30% lek), gedeeld door 3D-scène en fallback
+  // Celdata: vast patroon, ~18% gevlagd (dekkingsverschil bij conversie)
   const cellSpecs = Array.from({ length: COLS * ROWS }, () => ({
-    leak: rand() < 0.3,
+    leak: rand() < 0.18,
     label: LABELS[Math.floor(rand() * LABELS.length)],
   }));
 
-  // Koppel DOM-events aan een scène-API (worker of main thread)
   const wire = (api: {
     resize: (w: number, h: number) => void;
     setPointer: (x: number, y: number) => void;
@@ -180,19 +236,18 @@ const stats = [
     }
   };
 
-  // Lazy: 3D pas laden zodra de hero in beeld is (scheelt initiële load)
   const start = () => {
     init().catch(() => {
       // WebGL niet beschikbaar: toon een statisch 2D-grid als fallback
       canvas.remove();
       const grid = document.createElement("div");
-      grid.className = "grid h-full grid-cols-8 gap-1.5";
+      grid.className = "grid h-full grid-cols-8 gap-1.5 p-3";
       for (const spec of cellSpecs) {
         const cellEl = document.createElement("div");
-        cellEl.className = "flex items-center justify-center rounded-md font-display text-[10px] font-medium";
+        cellEl.className = "flex items-center justify-center rounded-md text-[10px] font-semibold";
         cellEl.style.cssText = spec.leak
-          ? "background:#3a1512;border:1px solid #f25a5a;color:#f7a9a0"
-          : "background:#122b20;border:1px solid #2c5a46;color:#69ebbb";
+          ? "background:#ffe0e8;border:1px solid #ff6e8a;color:#b1214a"
+          : "background:#dff6ec;border:1px solid #7fd9b4;color:#1a8a5b";
         cellEl.textContent = spec.label;
         grid.appendChild(cellEl);
       }
