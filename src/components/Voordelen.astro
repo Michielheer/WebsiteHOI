@@ -1,0 +1,49 @@
+---
+const items = [
+  {
+    num: "01",
+    titel: "Volledige AI-conversie",
+    tekst:
+      "Iedere polis traceerbaar geconverteerd. Onze engine zorgt dat geen polis achterblijft en geen data verloren raakt.",
+  },
+  {
+    num: "02",
+    titel: "Carrier-onafhankelijk",
+    tekst:
+      "Wij werken met elke maatschappij — van provinciaal kanaal naar volmacht, of tussen carriers onderling.",
+  },
+  {
+    num: "03",
+    titel: "Gap-rapport vooraf",
+    tekst:
+      "Voor de overdracht ontvangt u volledig inzicht: premies, voorwaarden en dekkingsgaten, per polis onderbouwd.",
+  },
+];
+---
+
+<section class="section" id="conversies">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Wat HOI doet</span>
+      <h2 class="section-title">
+        Drie kerngaranties bij elke <span class="accent">AI-conversie.</span>
+      </h2>
+      <p class="section-lede">
+        AI-gedreven mapping, validatie en gap-analyse. Geen losse eindjes, geen verrassingen
+        achteraf — alles wat u nodig heeft om vol vertrouwen over te dragen.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      {
+        items.map((item, i) => (
+          <div class:list={["benefit reveal", `reveal-d${i + 1}`]}>
+            <span class="benefit-num">/ {item.num}</span>
+            <h3>{item.titel}</h3>
+            <p>{item.tekst}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

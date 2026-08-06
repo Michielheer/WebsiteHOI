@@ -1,44 +1,56 @@
 ---
+const punten = [
+  "Ontdek hoe wij uw portefeuille overzetten zonder dataverlies en zonder verrassingen",
+  "Zie Leaklight draaien op een echte portefeuille",
+  "Al uw vragen beantwoord door de mensen die het bouwen",
+];
+
+const mailto =
+  "mailto:michiel@houseofintelligence.tech" +
+  "?subject=" +
+  encodeURIComponent("Graag een kennismaking van 30 minuten") +
+  "&body=" +
+  encodeURIComponent(
+    "Hoi Michiel,\n\nIk plan graag een gesprek van 30 minuten over een portefeuilleoverdracht.\n\nBedrijf:\nAantal polissen (schatting):\nWanneer het speelt:\n\nMet vriendelijke groet,\n",
+  );
 ---
 
-<section id="contact" class="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
-  <div class="reveal mx-auto max-w-3xl rounded-[32px] border border-mist bg-paper p-8 text-center shadow-hero sm:p-14">
-    <h2 class="font-display mx-auto max-w-2xl text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-indigo-ink">
-      Zet één portefeuille door de scan.
-    </h2>
-    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-storm">
-      Lever een export aan van een portefeuille die je toch al converteert; je krijgt terug
-      hoeveel leads en premie erin verstopt zit, voordat je iets betaalt.
-    </p>
+<section id="contact" class="cta-wrap">
+  <div class="cta-dark reveal">
+    <div class="inner">
+      <span class="eyebrow" style="color:rgba(255,255,255,0.65)">
+        <span class="dot" style="background:#b9a4ff"></span>
+        Plan een gesprek
+      </span>
 
-    <form id="scan-form" class="mx-auto mt-9 flex max-w-md flex-col gap-3 sm:flex-row sm:items-center">
-      <label for="scan-email" class="sr-only">E-mailadres</label>
-      <div class="flex w-full items-center rounded-full border border-mist bg-paper p-1.5 shadow-float focus-within:border-periwinkle sm:flex-1">
-        <input
-          id="scan-email"
-          name="email"
-          type="email"
-          required
-          placeholder="jouw@bedrijf.nl"
-          class="w-full rounded-full bg-transparent px-4 py-2 text-storm placeholder:text-fog focus:outline-none"
-        />
-        <button type="submit" class="btn-primary shrink-0 whitespace-nowrap px-5 py-2.5 text-sm">
-          Plan een scan
-        </button>
-      </div>
-    </form>
-    <p class="mt-4 text-[13px] text-fog">Of mail direct naar info@houseofintelligence.nl</p>
+      <h2>Klaar om HOI <span class="accent">in actie te zien?</span></h2>
+
+      <p>
+        Plan een gesprek van 30 minuten met ons team. Vrijblijvend, en zonder verplichtingen
+        achteraf.
+      </p>
+
+      <ul class="cta-list">
+        {
+          punten.map((punt) => (
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span>{punt}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={mailto} class="btn btn-light">
+        Gesprek plannen
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+
+      <p class="cta-note">
+        Liever direct mailen? <a href="mailto:michiel@houseofintelligence.tech">michiel@houseofintelligence.tech</a>
+      </p>
+    </div>
   </div>
 </section>
-
-<script>
-  const form = document.getElementById("scan-form") as HTMLFormElement | null;
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
-    const body = encodeURIComponent(
-      `Hoi House of Intelligence,\n\nIk wil graag een portefeuille door de Leaklight-scan halen.\n\nMijn e-mailadres: ${email}\n`,
-    );
-    window.location.href = `mailto:info@houseofintelligence.nl?subject=${encodeURIComponent("Plan een scan")}&body=${body}`;
-  });
-</script>

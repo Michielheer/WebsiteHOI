@@ -16,10 +16,10 @@ import {
   WebGLRenderer,
 } from "three";
 
-const MINT = 0xa6f2d2;
-const CORAL = 0xf25a5a;
-const PERIWINKLE = 0x576cdb;
-const BASECOL = 0xe6e9f4;
+const MINT = 0x3fcf98;
+const CORAL = 0xff6e8a;
+const SIGNAL = 0x3a3aff; // normprofiel-tick (merkblauw)
+const BASECOL = 0xe2e2f0; // basisplateau (licht lila-grijs)
 
 const SPACING = 1.15;
 const MAXH = 3.2;
@@ -138,12 +138,12 @@ export function initCoverageScene(opts: CoverageOptions): CoverageApi {
 
     const normTick = new Mesh(
       new BoxGeometry(BARW * 1.2, 0.035, BARW * 1.2),
-      new MeshBasicMaterial({ color: PERIWINKLE, transparent: true, opacity: 0.9 }),
+      new MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.9 }),
     );
     normTick.position.x = x;
     group.add(normTick);
 
-    const labelMat = new MeshBasicMaterial({ transparent: true, color: 0x575775 });
+    const labelMat = new MeshBasicMaterial({ transparent: true, color: 0x5b5b7a });
     const label = new Mesh(labelGeo, labelMat);
     label.rotation.x = -Math.PI / 2;
     label.position.set(x, 0.02, 0.92);

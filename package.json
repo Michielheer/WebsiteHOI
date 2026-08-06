@@ -13,7 +13,9 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@tailwindcss/vite": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "wrangler": "^4.119.0"
   }
 }

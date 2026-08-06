@@ -1,0 +1,136 @@
+---
+// Iconen: Lucide (ISC-licentie), inline SVG paths
+const punten = [
+  {
+    titel: "API-first integratie",
+    tekst: "Embed onze conversie-engine in elk bestaand polis- of CRM-systeem.",
+    icon: "M8 8L4 12l4 4M16 8l4 4-4 4M14 5l-4 14",
+    fill: false,
+  },
+  {
+    titel: "Real-time oversluiten",
+    tekst: "Polissen mappen, valideren en omzetten in seconden — in uw eigen interface.",
+    icon: "M13 2L4 14h7l-2 8 11-13h-7z",
+    fill: true,
+  },
+  {
+    titel: "Veilig en auditable",
+    tekst: "Elke conversie wordt traceerbaar gelogd — voor compliance en herstel.",
+    icon: "M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4",
+    fill: false,
+  },
+];
+
+const rijen = [
+  { polis: "P-12.481", van: "Carrier A", naar: "→ NH1816", status: "✓ Klaar", klasse: "" },
+  { polis: "P-12.482", van: "Carrier A", naar: "→ a.s.r.", status: "Bezig", klasse: "live" },
+  { polis: "P-12.483", van: "Carrier A", naar: "→ a.s.r.", status: "Wachtend", klasse: "pending" },
+];
+---
+
+<section class="section" id="embedded">
+  <div class="container">
+    <div class="split-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Embedded conversie</span>
+        <h2 class="section-title">Oversluitingen <span class="accent">in uw eigen software.</span></h2>
+        <p class="section-lede">
+          HOI integreert direct in uw bestaande systemen. Polissen worden in real-time
+          geconverteerd — zonder dat uw team van platform hoeft te wisselen.
+        </p>
+
+        <div class="bullets">
+          {
+            punten.map((punt) => (
+              <div class="bullet">
+                <span class="b-icon">
+                  {punt.fill ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d={punt.icon} />
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={punt.icon} />
+                    </svg>
+                  )}
+                </span>
+                <div>
+                  <h4>{punt.titel}</h4>
+                  <p>{punt.tekst}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <div class="app-mock">
+          <div class="app-window">
+            <div class="app-bar">
+              <i style="background:#ff6e6e"></i>
+              <i style="background:#ffc14d"></i>
+              <i style="background:#5cd887"></i>
+              <span class="url">portal.uwbedrijf.nl/conversies</span>
+            </div>
+            <div class="app-body">
+              <div class="app-side">
+                <div class="app-side-item"></div>
+                <div class="app-side-item active"></div>
+                <div class="app-side-item"></div>
+                <div class="app-side-item"></div>
+                <div class="app-side-item"></div>
+              </div>
+              <div class="app-main">
+                <div class="app-h">
+                  <span class="app-h-title">Lopende conversies</span>
+                  <span class="app-btn">+ Nieuwe</span>
+                </div>
+                <div class="app-table">
+                  <div class="app-table-head">
+                    <span>Polis</span><span>Van</span><span>Naar</span>
+                    <span style="text-align:right">Status</span>
+                  </div>
+                  {
+                    rijen.map((rij) => (
+                      <div class="app-row">
+                        <span class="pol">{rij.polis}</span>
+                        <span class="from">{rij.van}</span>
+                        <span class="arrow">{rij.naar}</span>
+                        <span class:list={["status", rij.klasse]}>{rij.status}</span>
+                      </div>
+                    ))
+                  }
+                </div>
+                <div class="app-progress">
+                  <span class="app-progress-label">Batch 4/12</span>
+                  <span class="app-progress-bar"><span class="app-progress-fill"></span></span>
+                  <span class="app-progress-pct">62%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-badge app-badge-1">
+            <span class="b-ico">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L4 14h7l-2 8 11-13h-7z" />
+              </svg>
+            </span>
+            <div>
+              <div class="b-num">2,4s</div>
+              <div class="b-lbl">per polis</div>
+            </div>
+          </div>
+          <div class="app-badge app-badge-2">
+            <span class="b-ico">✓</span>
+            <div>
+              <div class="b-num">99,8%</div>
+              <div class="b-lbl">match-rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

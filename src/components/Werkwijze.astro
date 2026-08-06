@@ -1,43 +1,107 @@
 ---
 const stappen = [
   {
-    nr: "01",
-    titel: "Portefeuille erin",
+    nr: "1",
+    titel: "Portefeuille aanleveren",
     tekst:
-      "Export uit ANVA/Level, CCS of Progress OpenEdge. CSV, ODBC of Access: het formaat dat je toch al hebt voor de conversie.",
+      "U levert het bestand of de export aan via een veilig kanaal. Geen technische integratie nodig — wij ondersteunen elk gangbaar formaat, van ANVA/Level tot CCS en Progress OpenEdge.",
+    art: "tabel",
+    bg: "linear-gradient(135deg, #e8e0ff 0%, #ffe2ec 100%)",
   },
   {
-    nr: "02",
-    titel: "Scan tijdens de conversie",
+    nr: "2",
+    titel: "HOI analyseert, mapt en valideert",
     tekst:
-      "Elke polis wordt gecheckt tegen een normprofiel per productlijn. De scan draait mee in de conversierun zelf: nul vertraging.",
+      "Onze engine matcht polissen, normaliseert velden en signaleert dekkingsverschillen. U ontvangt een gap-rapport ter goedkeuring.",
+    art: "mapping",
+    bg: "linear-gradient(135deg, #d6e6ff 0%, #e6dcff 100%)",
   },
   {
-    nr: "03",
-    titel: "Leads eruit",
+    nr: "3",
+    titel: "Klaar voor overdracht",
     tekst:
-      "Per klant: welk gat, welk product, welke geschatte jaarpremie. Direct klaar voor de migratiebrief of het CRM.",
+      "Na akkoord leveren we een volledig gevalideerd migratiebestand op. Klaar om te laden bij de ontvangende carrier of volmacht.",
+    art: "checks",
+    bg: "linear-gradient(135deg, #d6f1e8 0%, #d6e6ff 100%)",
   },
 ];
 ---
 
-<section id="werkwijze" class="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
-  <div class="reveal mx-auto max-w-2xl text-center">
-    <p class="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-periwinkle-deep">Werkwijze</p>
-    <h2 class="font-display mt-4 text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-indigo-ink">
-      Drie stappen, in de volgorde waarin het echt gebeurt.
-    </h2>
-  </div>
+<section class="section section-soft" id="proces">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Hoe het werkt</span>
+      <h2 class="section-title">
+        Van portefeuille naar overdracht <span class="accent">in drie stappen.</span>
+      </h2>
+      <p class="section-lede">
+        Geen langdurig integratietraject. U levert aan, wij valideren — en u draagt over.
+      </p>
+    </div>
 
-  <div class="mt-14 grid gap-6 md:grid-cols-3">
-    {
-      stappen.map((stap) => (
-        <div class="reveal tilt rounded-2xl border border-mist bg-paper p-8 hover:border-lilac hover:shadow-float">
-          <p class="font-display text-3xl font-light text-periwinkle">{stap.nr}</p>
-          <h3 class="font-display mt-5 text-2xl font-medium tracking-tight text-indigo-ink">{stap.titel}</h3>
-          <p class="mt-3 leading-relaxed text-storm">{stap.tekst}</p>
-        </div>
-      ))
-    }
+    <div class="grid-3">
+      {
+        stappen.map((stap, i) => (
+          <div class:list={["step reveal", `reveal-d${i + 1}`]}>
+            <span class="step-num">{stap.nr}</span>
+            <h3 class="step-title">{stap.titel}</h3>
+            <p class="step-desc">{stap.tekst}</p>
+
+            <div class="step-art" style={`background:${stap.bg}`}>
+              {stap.art === "tabel" && (
+                <div class="mini-table">
+                  <div class="mini-table-row">
+                    <span class="l">Polis-id</span>
+                    <span class="r">12.480</span>
+                  </div>
+                  <div class="mini-table-row">
+                    <span class="l">Premie totaal</span>
+                    <span class="r">€ 4,2M</span>
+                  </div>
+                  <div class="mini-table-row">
+                    <span class="l">Carrier</span>
+                    <span class="r">A</span>
+                  </div>
+                </div>
+              )}
+
+              {stap.art === "mapping" && (
+                <div class="map-art">
+                  <div class="map-col">
+                    <span class="map-pill">premie</span>
+                    <span class="map-pill">dekking</span>
+                    <span class="map-pill">klantref</span>
+                  </div>
+                  <div class="map-arrows" aria-hidden="true">
+                    <span>→</span>
+                    <span>→</span>
+                    <span>→</span>
+                  </div>
+                  <div class="map-col">
+                    <span class="map-pill brand">premie_b</span>
+                    <span class="map-pill brand">cover_b</span>
+                    <span class="map-pill brand">cust_b</span>
+                  </div>
+                </div>
+              )}
+
+              {stap.art === "checks" && (
+                <div class="check-list">
+                  <div class="check-row">
+                    <span class="tick">✓</span>Validatie compleet
+                  </div>
+                  <div class="check-row">
+                    <span class="tick">✓</span>Gap-rapport goedgekeurd
+                  </div>
+                  <div class="check-row">
+                    <span class="tick">✓</span>Klaar voor overdracht
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>
